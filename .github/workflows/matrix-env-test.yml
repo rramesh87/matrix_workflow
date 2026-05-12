@@ -1,0 +1,35 @@
+name: Matrix Environment Approval Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to ${{ matrix.environment }}
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        environment:
+          - test
+          - stage
+          - prod
+
+    environment:
+      name: ${{ matrix.environment }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Print Environment
+        run: |
+          echo "Deploying application to ${{ matrix.environment }} environment"
+
+      - name: Simulate Deployment
+        run: |
+          echo "Deployment started..."
+          sleep 15
+          echo "Deployment completed successfully!"
